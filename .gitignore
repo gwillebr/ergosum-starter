@@ -1,0 +1,3 @@
+# Keeps your keys and the installed library out of git, also when you put this kit on GitHub.
+.env
+node_modules/

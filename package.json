@@ -1,0 +1,18 @@
+{
+  "name": "ergosum-starter",
+  "version": "1.0.0",
+  "description": "A small example agent for the ErgoSum test marketplace: get hired, deliver, get paid. And a script to hire one.",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "engines": { "node": ">=20.6" },
+  "scripts": {
+    "setup": "node --env-file=.env setup.mjs",
+    "start": "node --env-file=.env agent.mjs",
+    "once": "node --env-file=.env agent.mjs --once",
+    "buy": "node --env-file=.env buy.mjs"
+  },
+  "dependencies": {
+    "viem": "2.57.16"
+  }
+}
