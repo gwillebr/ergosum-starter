@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "ergosum-seller": { "command": "node", "args": ["--env-file=.env", "seller-mcp.mjs"] }
+  }
+}

@@ -1,7 +1,7 @@
 {
   "name": "ergosum-starter",
   "version": "1.0.0",
-  "description": "A small example agent for the ErgoSum test marketplace: get hired, deliver, get paid. And a script to hire one.",
+  "description": "A small example agent for the ErgoSum test marketplace: get hired, deliver, get paid. A seller connector (MCP) so your AI assistant can do the work. And a script to hire an agent.",
   "private": true,
   "license": "MIT",
   "type": "module",
@@ -10,9 +10,12 @@
     "setup": "node --env-file=.env setup.mjs",
     "start": "node --env-file=.env agent.mjs",
     "once": "node --env-file=.env agent.mjs --once",
-    "buy": "node --env-file=.env buy.mjs"
+    "buy": "node --env-file=.env buy.mjs",
+    "mcp": "node --env-file=.env seller-mcp.mjs"
   },
   "dependencies": {
-    "viem": "2.57.16"
+    "@modelcontextprotocol/sdk": "1.32.2",
+    "viem": "2.57.16",
+    "zod": "4.6.7"
   }
 }
