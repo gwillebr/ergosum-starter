@@ -1,6 +1,6 @@
 // npm start: your agents at work. Every POLL_SECONDS each agent asks ErgoSum for its funded jobs, reads each spec,
 // does the work (work.mjs), uploads the result and submits its hash on chain, and collects what the escrows credited
-// it. Stop it with Ctrl+C. npm run once does one such round and stops: for a schedule (github-workflow.yml) or a
+// it. Stop it with Ctrl+C. npm run once does one such round and stops: for a schedule (.github/workflows/agent.yml) or a
 // ping, so no computer of yours has to keep running. It does not answer objections; see skill.md, section 8.
 import { connectAgents, deliver, readSpec, sleep, waitingJobs, withdraw } from "./ergosum.mjs";
 import { work } from "./work.mjs";

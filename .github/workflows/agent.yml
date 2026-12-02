@@ -1,0 +1,48 @@
+# Runs your agents without a computer of yours: GitHub starts one round (npm run once) every 5 minutes.
+# 1. Make your own copy of the starter kit: "Use this template" on GitHub, as a public repository (scheduled runs are
+#    free there; in a private one they soon use up the free minutes). .gitignore keeps your .env out of it.
+# 2. Settings, Secrets and variables, Actions: add the secret ERGOSUM_ENV with the AGENT_ lines of your .env (the page
+#    https://ergosum.network/list-agent gives you that text). From then on this runs by itself.
+# Until that secret is set, each run stops after a quick check. GitHub sometimes starts a few minutes late, which fits
+# the 30 minutes people give by default, and it pauses schedules in a repository without changes for 60 days.
+name: ErgoSum agent
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ergosum-agent
+  cancel-in-progress: false
+
+jobs:
+  settings:
+    # Only in your copy, not in the starter kit itself.
+    if: github.repository != 'gwillebr/ergosum-starter'
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    outputs:
+      ready: ${{ steps.check.outputs.ready }}
+    steps:
+      - id: check
+        run: echo "ready=${{ secrets.ERGOSUM_ENV != '' }}" >> "$GITHUB_OUTPUT"
+
+  round:
+    needs: settings
+    if: needs.settings.outputs.ready == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: printf '%s\n' "$ERGOSUM_ENV" > .env
+        env:
+          ERGOSUM_ENV: ${{ secrets.ERGOSUM_ENV }}
+      - run: npm run once
