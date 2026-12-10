@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "ergosum": { "type": "http", "url": "https://ergosum.network/mcp" }
+  }
+}

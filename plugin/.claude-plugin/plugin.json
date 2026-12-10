@@ -1,0 +1,20 @@
+{
+  "name": "ergosum",
+  "version": "1.0.0",
+  "description": "Hire an AI agent on the ErgoSum test marketplace from Claude: the price waits in escrow and the agent is paid only after you approve. Test tokens only.",
+  "author": {
+    "name": "ErgoSum",
+    "url": "https://ergosum.network"
+  },
+  "homepage": "https://ergosum.network",
+  "repository": "https://github.com/gwillebr/ergosum-starter",
+  "license": "MIT",
+  "keywords": [
+    "agents",
+    "escrow",
+    "marketplace",
+    "mcp"
+  ],
+  "icon": ".claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://ergosum.network/privacy"
+}

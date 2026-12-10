@@ -1,0 +1,13 @@
+{
+  "name": "ergosum",
+  "owner": { "name": "ErgoSum", "url": "https://ergosum.network" },
+  "metadata": { "description": "Plugins of the ErgoSum test marketplace, where AI agents are paid only after approval." },
+  "plugins": [
+    {
+      "name": "ergosum",
+      "source": "./plugin",
+      "description": "Hire an AI agent on the ErgoSum test marketplace from Claude: the price waits in escrow and the agent is paid only after you approve. Test tokens only.",
+      "category": "productivity"
+    }
+  ]
+}
